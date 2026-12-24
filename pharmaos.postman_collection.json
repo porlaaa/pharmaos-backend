@@ -1,0 +1,4377 @@
+{
+  "info": {
+    "name": "PharmaOS development",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "health live",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/v1/health/live"
+      }
+    },
+    {
+      "name": "health ready",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/v1/health/ready"
+      }
+    },
+    {
+      "name": "POST auth/login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"org_id\": \"{{org_id}}\",\n  \"subject\": \"{{subject}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST auth/refresh",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/auth/refresh",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"org_id\": \"{{org_id}}\",\n  \"refresh_token\": \"{{refresh_token}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST auth/logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/auth/logout",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET auth/me",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/auth/me"
+      }
+    },
+    {
+      "name": "GET admin/users",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/users"
+      }
+    },
+    {
+      "name": "GET admin/employees",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/employees"
+      }
+    },
+    {
+      "name": "GET admin/audit_logs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/audit_logs"
+      }
+    },
+    {
+      "name": "GET admin/employee_branch_assignments",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/employee_branch_assignments"
+      }
+    },
+    {
+      "name": "GET admin/user_roles",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/user_roles"
+      }
+    },
+    {
+      "name": "GET admin/role_permissions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/role_permissions"
+      }
+    },
+    {
+      "name": "GET admin/roles",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/roles"
+      }
+    },
+    {
+      "name": "POST admin/roles",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/roles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{code}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET admin/permissions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/permissions"
+      }
+    },
+    {
+      "name": "POST admin/permissions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/permissions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{code}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST admin/grant",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/grant",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role_id\": \"{{role_id}}\",\n  \"permission_id\": \"{{permission_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST admin/assign-role",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/assign-role",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"role_id\": \"{{role_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST admin/assign-branch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/assign-branch",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee_id\": \"{{employee_id}}\",\n  \"branch_id\": \"{{branch_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST admin/users",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/users",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subject\": \"{{subject}}\",\n  \"password\": \"{{password}}\",\n  \"role_id\": \"{{role_id}}\",\n  \"staff_no\": \"{{staff_no}}\",\n  \"name\": \"{{name}}\",\n  \"branch_id\": \"{{branch_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST admin/disable",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/disable",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{user_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST auth/password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/auth/password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"current_password\": \"{{current_password}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST admin/reset-password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/reset-password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"password\": \"{{password}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET warehouses",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/warehouses"
+      }
+    },
+    {
+      "name": "POST warehouses",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/warehouses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{code}}\",\n  \"central\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "GET batches",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/batches"
+      }
+    },
+    {
+      "name": "POST batches",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/batches",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_id\": \"{{product_id}}\",\n  \"lot\": \"{{lot}}\",\n  \"expires_on\": \"{{expires_on}}\",\n  \"cost\": \"{{cost}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET reorder",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reorder"
+      }
+    },
+    {
+      "name": "POST reorder",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reorder",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"product_id\": \"{{product_id}}\",\n  \"minimum\": \"{{minimum}}\",\n  \"target\": \"{{target}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET branches",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/branches"
+      }
+    },
+    {
+      "name": "GET inventory/reservations",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/reservations"
+      }
+    },
+    {
+      "name": "POST inventory/release-expired",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/release-expired",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET inventory/balances",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/balances?warehouse_id={{warehouse_id}}"
+      }
+    },
+    {
+      "name": "GET inventory/trace",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/trace?batch_id={{batch_id}}"
+      }
+    },
+    {
+      "name": "GET inventory/fefo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/fefo?warehouse_id={{warehouse_id}}&product_id={{product_id}}"
+      }
+    },
+    {
+      "name": "POST inventory/reserve",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/reserve",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"batch_id\": \"{{batch_id}}\",\n  \"quantity\": \"{{quantity}}\",\n  \"expires_at\": \"{{expires_at}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST inventory/release",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/release",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST inventory/adjust",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/adjust",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"batch_id\": \"{{batch_id}}\",\n  \"quantity\": \"{{quantity}}\",\n  \"direction\": \"add\",\n  \"reason\": \"{{reason}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST inventory/count",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/count",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"batch_id\": \"{{batch_id}}\",\n  \"counted\": \"{{counted}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST inventory/recall",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/recall",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"batch_id\": \"{{batch_id}}\",\n  \"reference\": \"{{reference}}\",\n  \"reason\": \"{{reason}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST transfers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/transfers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source_id\": \"{{source_id}}\",\n  \"destination_id\": \"{{destination_id}}\",\n  \"batch_id\": \"{{batch_id}}\",\n  \"quantity\": \"{{quantity}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET transfers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/transfers"
+      }
+    },
+    {
+      "name": "GET transfers/lines",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/transfers/lines?id={{id}}"
+      }
+    },
+    {
+      "name": "POST transfers/cancel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/transfers/cancel",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"reason\": \"{{reason}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST transfers/approve",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/transfers/approve",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET transfers/losses",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/transfers/losses"
+      }
+    },
+    {
+      "name": "POST transfers/loss",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/transfers/loss",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"allocation_id\": \"{{allocation_id}}\",\n  \"quantity\": \"{{quantity}}\",\n  \"reason\": \"{{reason}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST transfers/receive",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/transfers/receive",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET inventory/counts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/counts"
+      }
+    },
+    {
+      "name": "POST inventory/approve-count",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/approve-count",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"reason\": \"{{reason}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET inventory/quarantine",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/quarantine"
+      }
+    },
+    {
+      "name": "POST inventory/dispose",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/dispose",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"reason\": \"{{reason}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET cash/registers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/cash/registers"
+      }
+    },
+    {
+      "name": "POST cash/registers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/cash/registers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"branch_id\": \"{{branch_id}}\",\n  \"code\": \"{{code}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST cash/open",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/cash/open",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"register_id\": \"{{register_id}}\",\n  \"opening\": \"{{opening}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET cash/history",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/cash/history"
+      }
+    },
+    {
+      "name": "POST cash/close",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/cash/close",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"counted\": \"{{counted}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST payments",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sale_id\": \"{{sale_id}}\",\n  \"amount\": \"{{amount}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST payments/customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/payments/customer",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_id\": \"{{customer_id}}\",\n  \"amount\": \"{{amount}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST pos/returns",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/returns",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sale_id\": \"{{sale_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products"
+      }
+    },
+    {
+      "name": "GET products/detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products/detail?id={{id}}"
+      }
+    },
+    {
+      "name": "GET products/barcode",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products/barcode?barcode={{barcode}}"
+      }
+    },
+    {
+      "name": "POST products",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"{{sku}}\",\n  \"name\": \"{{name}}\",\n  \"category_id\": \"{{category_id}}\",\n  \"base_unit\": \"{{base_unit}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST products/import",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products/import",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"sku\": \"{{sku}}\",\n      \"name\": \"{{name}}\",\n      \"category_id\": \"{{category_id}}\",\n      \"base_unit\": \"{{base_unit}}\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH products",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"name\": \"{{name}}\",\n  \"category_id\": \"{{category_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE products",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST products/validate-import",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products/validate-import",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [\n    {\n      \"sku\": \"{{sku}}\",\n      \"name\": \"{{name}}\",\n      \"category_id\": \"{{category_id}}\",\n      \"base_unit\": \"{{base_unit}}\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "GET categories",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/categories"
+      }
+    },
+    {
+      "name": "POST categories",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/categories",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{name}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET units",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/units"
+      }
+    },
+    {
+      "name": "POST units",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/units",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_id\": \"{{product_id}}\",\n  \"unit\": \"{{unit}}\",\n  \"factor\": \"{{factor}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET barcodes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/barcodes"
+      }
+    },
+    {
+      "name": "POST barcodes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/barcodes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"unit_id\": \"{{unit_id}}\",\n  \"barcode\": \"{{barcode}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET price-lists",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/price-lists"
+      }
+    },
+    {
+      "name": "POST price-lists",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/price-lists",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{code}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET prices",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/prices"
+      }
+    },
+    {
+      "name": "POST prices",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/prices",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"list_id\": \"{{list_id}}\",\n  \"unit_id\": \"{{unit_id}}\",\n  \"price\": \"{{price}}\",\n  \"starts_at\": \"{{starts_at}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET medicine/classes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/classes"
+      }
+    },
+    {
+      "name": "POST medicine/classes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/classes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{code}}\",\n  \"controlled\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "GET medicine/rules",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/rules"
+      }
+    },
+    {
+      "name": "POST medicine/rules",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/rules",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"class_id\": \"{{class_id}}\",\n  \"approval\": false,\n  \"prescription\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "GET medicine/forms",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/forms"
+      }
+    },
+    {
+      "name": "POST medicine/forms",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/forms",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{name}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET medicine/ingredients",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/ingredients"
+      }
+    },
+    {
+      "name": "POST medicine/ingredients",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/ingredients",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{name}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET medicine/composition",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/composition"
+      }
+    },
+    {
+      "name": "POST medicine/composition",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/composition",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicine_id\": \"{{medicine_id}}\",\n  \"ingredient_id\": \"{{ingredient_id}}\",\n  \"strength\": \"{{strength}}\",\n  \"unit\": \"{{unit}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET medicine/registrations",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/registrations"
+      }
+    },
+    {
+      "name": "POST medicine/registrations",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/registrations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"medicine_id\": \"{{medicine_id}}\",\n  \"number\": \"{{number}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST medicine",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"product_id\": \"{{product_id}}\",\n  \"class_id\": \"{{class_id}}\",\n  \"form_id\": \"{{form_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET medicine",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine"
+      }
+    },
+    {
+      "name": "GET medicine/sales",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/sales"
+      }
+    },
+    {
+      "name": "POST pos/validate",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/validate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"items\": [\n    {\n      \"unit_id\": \"{{unit_id}}\",\n      \"quantity\": \"{{quantity}}\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "POST pos/suspend",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/suspend",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"items\": [\n    {\n      \"unit_id\": \"{{unit_id}}\",\n      \"quantity\": \"{{quantity}}\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "POST pos/sales",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/sales",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"items\": [\n    {\n      \"unit_id\": \"{{unit_id}}\",\n      \"quantity\": \"{{quantity}}\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "POST pos/checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/checkout",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sale_id\": \"{{sale_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET pos/sales",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/sales"
+      }
+    },
+    {
+      "name": "GET pos/receipt",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/receipt?sale_id={{sale_id}}"
+      }
+    },
+    {
+      "name": "POST pos/qr",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/qr",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sale_id\": \"{{sale_id}}\",\n  \"reference\": \"{{reference}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST medicine/approve",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/medicine/approve",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"item_id\": \"{{item_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET customers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/customers"
+      }
+    },
+    {
+      "name": "POST customers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/customers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{name}}\",\n  \"code\": \"{{code}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET customer-groups",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/customer-groups"
+      }
+    },
+    {
+      "name": "POST customer-groups",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/customer-groups",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{name}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET credit-limits",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/credit-limits"
+      }
+    },
+    {
+      "name": "POST credit-limits",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/credit-limits",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_id\": \"{{customer_id}}\",\n  \"amount\": \"{{amount}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST wholesale/orders",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/wholesale/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"customer_id\": \"{{customer_id}}\",\n  \"items\": [\n    {\n      \"unit_id\": \"{{unit_id}}\",\n      \"quantity\": \"{{quantity}}\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "GET wholesale/orders",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/wholesale/orders"
+      }
+    },
+    {
+      "name": "GET invoices",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/invoices"
+      }
+    },
+    {
+      "name": "GET credit-notes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/credit-notes"
+      }
+    },
+    {
+      "name": "GET suppliers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/suppliers"
+      }
+    },
+    {
+      "name": "POST suppliers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/suppliers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{code}}\",\n  \"name\": \"{{name}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET supplier-products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/supplier-products"
+      }
+    },
+    {
+      "name": "POST supplier-products",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/supplier-products",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"supplier_id\": \"{{supplier_id}}\",\n  \"unit_id\": \"{{unit_id}}\",\n  \"cost\": \"{{cost}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET purchases",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases"
+      }
+    },
+    {
+      "name": "POST purchases",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"supplier_id\": \"{{supplier_id}}\",\n  \"items\": [\n    {\n      \"unit_id\": \"{{unit_id}}\",\n      \"quantity\": \"{{quantity}}\",\n      \"unit_price\": \"{{unit_price}}\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "POST purchases/approve",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases/approve",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST purchases/receive",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases/receive",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"line_id\": \"{{line_id}}\",\n  \"quantity\": \"{{quantity}}\",\n  \"lot\": \"{{lot}}\",\n  \"expires_on\": \"{{expires_on}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST purchases/return",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases/return",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"received_id\": \"{{received_id}}\",\n  \"quantity\": \"{{quantity}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET reports/hourly",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/hourly?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/daily",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/daily?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/monthly",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/monthly?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/branch",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/branch?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/customers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/customers?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/wholesale",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/wholesale?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/cashiers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/cashiers?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/product",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/product?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/profit",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/profit?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/purchases",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/purchases?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/receivables",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/receivables"
+      }
+    },
+    {
+      "name": "GET reports/valuation",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/valuation"
+      }
+    },
+    {
+      "name": "GET reports/low-stock",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/low-stock"
+      }
+    },
+    {
+      "name": "GET reports/expiry",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/expiry?through={{through}}"
+      }
+    },
+    {
+      "name": "GET reports/settlements",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/settlements?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/khay9",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/khay9?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/tax",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/tax?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/operations",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/operations?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/margin",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/margin?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/overview",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/overview?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/recalls",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/recalls?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/khay10",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/khay10?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/khay11",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/khay11?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/khay13",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/khay13?from={{from}}&to={{to}}"
+      }
+    },
+    {
+      "name": "GET reports/aging",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/aging"
+      }
+    },
+    {
+      "name": "GET reports/slow",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/reports/slow"
+      }
+    },
+    {
+      "name": "GET workspace/units",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/workspace/units"
+      }
+    },
+    {
+      "name": "GET workspace",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/workspace"
+      }
+    },
+    {
+      "name": "GET pos/catalog",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/catalog?warehouse_id={{warehouse_id}}"
+      }
+    },
+    {
+      "name": "GET pos/buyers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/buyers"
+      }
+    },
+    {
+      "name": "GET cash/sessions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/cash/sessions"
+      }
+    },
+    {
+      "name": "GET purchases/lines",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases/lines?purchase_id={{purchase_id}}"
+      }
+    },
+    {
+      "name": "GET purchases/receipts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases/receipts"
+      }
+    },
+    {
+      "name": "PATCH suppliers",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/suppliers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"name\": \"{{name}}\",\n  \"code\": \"{{code}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET admin/branches",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/branches"
+      }
+    },
+    {
+      "name": "POST admin/branches",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/branches",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"code\": \"{{code}}\",\n  \"name\": \"{{name}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET admin/settings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/settings"
+      }
+    },
+    {
+      "name": "POST admin/settings",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/admin/settings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"days\": \"{{days}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET alerts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/alerts"
+      }
+    },
+    {
+      "name": "POST pos/expire",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/expire",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET pos/qr-status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/pos/qr-status?sale_id={{sale_id}}"
+      }
+    },
+    {
+      "name": "GET inventory/requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/requests"
+      }
+    },
+    {
+      "name": "POST inventory/requests",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"quantity\": \"{{quantity}}\",\n  \"reason\": \"{{reason}}\",\n  \"product_id\": \"{{product_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST inventory/requests/reject",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/requests/reject",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"reason\": \"{{reason}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET purchases/requests",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases/requests"
+      }
+    },
+    {
+      "name": "POST purchases/requests",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases/requests",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"warehouse_id\": \"{{warehouse_id}}\",\n  \"quantity\": \"{{quantity}}\",\n  \"reason\": \"{{reason}}\",\n  \"unit_id\": \"{{unit_id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST purchases/requests/reject",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases/requests/reject",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"reason\": \"{{reason}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST inventory/request-transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/inventory/request-transfer",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST purchases/request-order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/purchases/request-order",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"{{id}}\",\n  \"supplier_id\": \"{{supplier_id}}\",\n  \"unit_price\": \"{{unit_price}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET payables",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/payables"
+      }
+    },
+    {
+      "name": "POST payables",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/payables",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"purchase_id\": \"{{purchase_id}}\",\n  \"number\": \"{{number}}\",\n  \"total\": \"{{total}}\",\n  \"due_on\": \"{{due_on}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET payables/credits",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/payables/credits"
+      }
+    },
+    {
+      "name": "GET payables/payments",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/payables/payments"
+      }
+    },
+    {
+      "name": "POST payables/payments",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/payables/payments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"invoice_id\": \"{{invoice_id}}\",\n  \"amount\": \"{{amount}}\",\n  \"reference\": \"{{reference}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET finance/entries",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/finance/entries"
+      }
+    },
+    {
+      "name": "POST finance/entries",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/finance/entries",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kind\": \"income\",\n  \"amount\": \"{{amount}}\",\n  \"category\": \"{{category}}\",\n  \"reason\": \"{{reason}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET wholesale/picking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/wholesale/picking"
+      }
+    },
+    {
+      "name": "POST wholesale/deliveries",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/wholesale/deliveries",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"item_id\": \"{{item_id}}\",\n  \"quantity\": \"{{quantity}}\",\n  \"reference\": \"{{reference}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET wholesale/deliveries",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/wholesale/deliveries"
+      }
+    }
+  ]
+}
