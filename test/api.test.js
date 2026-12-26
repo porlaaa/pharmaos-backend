@@ -870,6 +870,191 @@ test("one customer payment settles two bills, refund stays linked", async () => 
     )[0].n,
   ).toBe("16.00");
 });
+test("smart manufacturer barcode registration, replay, alternate unit and branch scope", async () => {
+  // Rehearse the narrow grant on this disposable cluster, not an existing DB.
+  await env.owner.query(
+    "REVOKE INSERT(org_id,product_id,uri) ON pharma.product_images FROM pharma_api",
+  );
+  const barcode = "4066447835229";
+  const jpeg =
+    "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAQABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD8qqKKKAP/2Q==";
+  const path = "products/scan?type=ean13&barcode=";
+  expect((await call(path + barcode).expect(200)).body.found).toBe(false);
+  await call(path + "4066447835228").expect(400);
+  const body = {
+    barcode,
+    type: "ean13",
+    sku: "MIVOLIS-DEV",
+    name: "Mivolis Narbenpflege",
+    category_id: key("other"),
+    base_unit: "tube",
+    medicine: false,
+    metadata: {
+      brand: "Mivolis",
+      country_of_origin: "Germany",
+      package_size: "30 ml",
+    },
+    photos: [{ side: "front", jpeg }],
+  };
+  const reqKey = randomUUID();
+  await call("products/scan-register", body, reqKey).expect(503);
+  expect((await call(path + barcode).expect(200)).body.found).toBe(false);
+  await env.owner.query(
+    require("fs").readFileSync("deploy/local-product-images-grant.sql", "utf8"),
+  );
+
+  const created = (
+    await call("products/scan-register", body, reqKey).expect(201)
+  ).body;
+  expect(
+    (await call("products/scan-register", body, reqKey).expect(201)).body.id,
+  ).toBe(created.id);
+  await call("products/scan-register", { ...body, sku: "MIVOLIS-DUP" }).expect(
+    409,
+  );
+  const result = (await call(path + barcode).expect(200)).body;
+  expect(result.product.id).toBe(created.id);
+  expect(result.attributes).toEqual(
+    expect.arrayContaining([{ attribute: "brand", value: "Mivolis" }]),
+  );
+  expect(result.stock).toEqual([]);
+  const detail = (await call("products/detail?id=" + created.id).expect(200))
+    .body;
+  expect(detail.attributes).toEqual(result.attributes);
+  expect(detail.images).toEqual([
+    expect.objectContaining({
+      uri: "data:image/jpeg;base64," + jpeg,
+      side: "image_front",
+    }),
+  ]);
+  await call("products/scan-register", {
+    ...body,
+    sku: "BAD-PHOTO",
+    photos: [{ side: "front", jpeg: "AAAA" }],
+  }).expect(400);
+  const alt = (
+    await call("units", {
+      product_id: created.id,
+      unit: "box",
+      factor: "6",
+    }).expect(201)
+  ).body;
+  await call("barcodes", { unit_id: alt.id, barcode: "012345678905" }).expect(
+    201,
+  );
+  const scan = (
+    await call("products/scan?type=upc_a&barcode=012345678905").expect(200)
+  ).body;
+  expect(scan.product.id).toBe(created.id);
+  expect(Number(scan.product.factor)).toBe(6);
+  expect(scan.barcode).toBe("012345678905");
+  const limited = (await login("limited")).body.access_token;
+  await call(
+    "products/scan-register",
+    { ...body, sku: "DENIED" },
+    randomUUID(),
+    limited,
+  ).expect(403);
+  await call(
+    path + barcode,
+    undefined,
+    randomUUID(),
+    limited,
+    key("br2"),
+  ).expect(403);
+  const [{ barcode: seedCode }] = await read(
+    "select b.barcode from product_barcodes b join product_units u on u.id=b.unit_id where u.product_id=$1 limit 1",
+    key("p1"),
+  );
+  const seed = (
+    await call("products/scan?barcode=" + encodeURIComponent(seedCode)).expect(
+      200,
+    )
+  ).body;
+  expect(seed.found).toBe(true);
+  expect(seed.stock.length).toBeGreaterThan(0);
+  expect(seed.stock.every((s) => s.branch_id === branch)).toBe(true);
+  const isolated = await require("../dist/core").transaction(
+    db,
+    randomUUID(),
+    (t) => t.rows("select * from product_barcodes where barcode=$1", barcode),
+  );
+  expect(isolated).toEqual([]);
+  await call("products/recognize", { photos: [] }).expect(400);
+  const savedKey = process.env.OPENAI_API_KEY,
+    savedModel = process.env.PHARMA_VISION_MODEL;
+  try {
+    delete process.env.OPENAI_API_KEY;
+    delete process.env.PHARMA_VISION_MODEL;
+    await call("products/recognize", {
+      photos: [{ side: "front", jpeg }],
+    }).expect(503);
+    process.env.OPENAI_API_KEY = "mock-test-only";
+    process.env.PHARMA_VISION_MODEL = "mock-test-only";
+    const suggestions = Object.fromEntries(
+      [
+        "name",
+        "brand",
+        "barcode",
+        "category",
+        "manufacturer",
+        "country_of_origin",
+        "package_size",
+        "ingredients",
+        "usage",
+        "warnings",
+        "lot",
+        "expiry",
+      ].map((k) => [k, null]),
+    );
+    suggestions.name = "Mivolis Narbenpflege";
+    suggestions.barcode = barcode;
+    const mock = jest.spyOn(global, "fetch").mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        status: "completed",
+        output: [
+          {
+            content: [
+              { type: "output_text", text: JSON.stringify(suggestions) },
+            ],
+          },
+        ],
+      }),
+    });
+    try {
+      const ai = (
+        await call("products/recognize", {
+          photos: [{ side: "front", jpeg }],
+        }).expect(201)
+      ).body;
+      expect(ai.requires_review).toBe(true);
+      expect(ai.suggestions.expiry).toBe(null);
+      expect(mock).toHaveBeenCalledTimes(1);
+    } finally {
+      mock.mockRestore();
+    }
+  } finally {
+    if (savedKey === undefined) delete process.env.OPENAI_API_KEY;
+    else process.env.OPENAI_API_KEY = savedKey;
+    if (savedModel === undefined) delete process.env.PHARMA_VISION_MODEL;
+    else process.env.PHARMA_VISION_MODEL = savedModel;
+  }
+});
+test("barcode checksum and supported symbologies", () => {
+  const { validBarcode } = require("../dist/barcode");
+  expect(validBarcode("4066447835229", "ean13")).toBe(true);
+  expect(validBarcode("96385074", "ean8")).toBe(true);
+  expect(validBarcode("012345678905", "upc_a")).toBe(true);
+  expect(validBarcode("04252614", "upc_e")).toBe(true);
+  expect(validBarcode("ABC-001", "code39")).toBe(true);
+  expect(validBarcode("abc", "code39")).toBe(false);
+  expect(validBarcode("ABC123", "code128")).toBe(true);
+  expect(validBarcode("ABC123", "qr")).toBe(true);
+  expect(validBarcode("ABC123", "datamatrix")).toBe(true);
+  expect(validBarcode("4066447835228", "ean13")).toBe(false);
+});
+
 test("change password revokes existing sessions", async () => {
   const password = randomBytes(18).toString("hex");
   await call("auth/password", { current_password: password, password }).expect(

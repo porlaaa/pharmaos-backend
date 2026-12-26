@@ -45,4 +45,5 @@ REVOKE ALL ON FUNCTION credit_used(uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION credit_used(uuid) TO pharma_api;
 INSERT INTO payment_methods(org_id,code) SELECT id,'CASH' FROM organizations;
 GRANT INSERT(org_id,product_id,attribute,value), UPDATE(value) ON product_attributes TO pharma_api;
+GRANT INSERT(org_id,product_id,uri) ON product_images TO pharma_api;
 COMMIT;

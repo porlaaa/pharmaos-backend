@@ -1,5 +1,7 @@
 import { page, list } from "./core";
 import { z } from "zod";
+import { barcodeType, validBarcode } from "./barcode";
+import { recognizeLabels } from "./vision";
 import {
   get,
   post,
@@ -72,7 +74,20 @@ get(
       d.barcode,
     ),
 );
+async function extras(t: Tx, product: string) {
+  return {
+    attributes: await t.rows(
+      "select attribute,value from product_attributes where product_id=$1 and attribute not in ('khay_forms','image_front','image_back','image_side')",
+      product,
+    ),
+    images: await t.rows(
+      "select i.id,i.uri,a.attribute side from product_images i left join product_attributes a on a.product_id=i.product_id and a.value=i.id::text and a.attribute in ('image_front','image_back','image_side') where i.product_id=$1 order by i.created_at desc limit 12",
+      product,
+    ),
+  };
+}
 get("products/detail", "read", { id }, async (t, d) => ({
+  ...(await extras(t, d.id)),
   product: await t.one(
     `select p.*, ${formColumn} from products p where p.id=$1`,
     d.id,
@@ -92,6 +107,122 @@ get("products/barcode", "read", { barcode: str }, (t, d) =>
     d.barcode,
   ),
 );
+get(
+  "products/scan",
+  "read",
+  { barcode: str, type: barcodeType.default("manual") },
+  async (t, d) => {
+    if (!validBarcode(d.barcode, d.type)) fail("invalid_barcode", 400);
+    const [product] = await t.rows(
+      "select p.*,u.id unit_id,u.factor,u.unit from product_barcodes b join product_units u on u.id=b.unit_id join products p on p.id=u.product_id where b.barcode=$1 and p.archived_at is null",
+      d.barcode,
+    );
+    if (!product) return { found: false, barcode: d.barcode };
+    const canSeePrices = t.can("catalog") || t.can("pos");
+    const stock = await t.rows(
+      "select w.code warehouse,w.branch_id,v.warehouse_id,b.lot,v.expires_on,v.on_hand,v.available,v.recalled from stock_value v join warehouses w on w.id=v.warehouse_id join inventory_batches b on b.id=v.batch_id where v.product_id=$1 order by w.code,v.expires_on,v.batch_id limit 201",
+      product.id,
+    );
+    return {
+      found: true,
+      barcode: d.barcode,
+      product,
+      ...(await extras(t, product.id)),
+      units: await t.rows(
+        "select u.*,b.barcode from product_units u left join product_barcodes b on b.unit_id=u.id where u.product_id=$1",
+        product.id,
+      ),
+      prices_visible: canSeePrices,
+      prices: canSeePrices
+        ? await t.rows(
+            "select distinct on(l.code,i.unit_id) l.code,i.unit_id,i.price from price_list_items i join price_lists l on l.id=i.list_id join product_units u on u.id=i.unit_id where u.product_id=$1 and i.starts_at<=now() and (i.ends_at is null or i.ends_at>now()) order by l.code,i.unit_id,i.starts_at desc",
+            product.id,
+          )
+        : [],
+      stock: stock.slice(0, 200),
+      stock_truncated: stock.length > 200,
+    };
+  },
+);
+const metadata = z.strictObject({
+  brand: str.optional(),
+  manufacturer: str.optional(),
+  country_of_origin: str.optional(),
+  package_size: str.optional(),
+  ingredients: z.string().trim().min(1).max(2000).optional(),
+  usage: z.string().trim().min(1).max(2000).optional(),
+  warnings: z.string().trim().min(1).max(2000).optional(),
+});
+const photo = z.strictObject({
+  side: z.enum(["front", "back", "side"]),
+  jpeg: z
+    .string()
+    .max(25000)
+    .regex(/^[A-Za-z0-9+/]+={0,2}$/)
+    .refine((s) => {
+      const b = Buffer.from(s, "base64");
+      return (
+        b.toString("base64") === s &&
+        b.length >= 4 &&
+        b[0] === 255 &&
+        b[1] === 216 &&
+        b.at(-2) === 255 &&
+        b.at(-1) === 217
+      );
+    }),
+});
+post(
+  "products/recognize",
+  "catalog",
+  { photos: z.array(photo).min(1).max(3) },
+  async (_t, d) => recognizeLabels(d.photos.map((p) => p.jpeg)),
+);
+post(
+  "products/scan-register",
+  "catalog",
+  {
+    ...fields,
+    barcode: str,
+    type: barcodeType.default("manual"),
+    metadata: metadata.optional(),
+    photos: z
+      .array(photo)
+      .max(3)
+      .refine((a) => new Set(a.map((p) => p.side)).size === a.length)
+      .optional(),
+  },
+  async (t, { type, metadata, photos, ...data }) => {
+    if (!validBarcode(data.barcode, type)) fail("invalid_barcode", 400);
+    if (data.medicine) t.require("pharmacy");
+    if (photos?.length) {
+      const { ready } = await t.one(
+        "select has_column_privilege(current_user,'pharma.product_images','org_id','INSERT') and has_column_privilege(current_user,'pharma.product_images','product_id','INSERT') and has_column_privilege(current_user,'pharma.product_images','uri','INSERT') ready",
+      );
+      if (!ready) fail("image_upload_not_ready", 503);
+    }
+    const product = await createProduct(t, data);
+    for (const [attribute, value] of Object.entries(metadata ?? {}))
+      if (value)
+        await t.insert("product_attributes", {
+          product_id: product.id,
+          attribute,
+          value,
+        });
+    for (const p of photos ?? []) {
+      const image = await t.insert("product_images", {
+        product_id: product.id,
+        uri: "data:image/jpeg;base64," + p.jpeg,
+      });
+      await t.insert("product_attributes", {
+        product_id: product.id,
+        attribute: "image_" + p.side,
+        value: image.id,
+      });
+    }
+    await t.audit("scan_register", "products", product.id);
+    return product;
+  },
+);
 async function createProduct(
   t: Tx,
   { barcode, khay_forms, ...data }: z.output<z.ZodObject<typeof fields>>,
@@ -105,7 +236,12 @@ async function createProduct(
   });
   if (barcode)
     await t.insert("product_barcodes", { unit_id: unit.id, barcode });
-  return { ...product, khay_forms: khay_forms ?? [], unit_id: unit.id };
+  return {
+    ...product,
+    id: product.id,
+    khay_forms: khay_forms ?? [],
+    unit_id: unit.id,
+  };
 }
 post("products", "catalog", fields, createProduct);
 post(

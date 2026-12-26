@@ -1562,6 +1562,85 @@
       }
     },
     {
+      "name": "GET products/scan",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products/scan?barcode={{barcode}}"
+      }
+    },
+    {
+      "name": "POST products/recognize",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products/recognize",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"photos\": [\n    {\n      \"side\": \"front\",\n      \"jpeg\": \"{{jpeg}}\"\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "POST products/scan-register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          },
+          {
+            "key": "X-Branch-Id",
+            "value": "{{branch_id}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{$guid}}"
+          }
+        ],
+        "url": "{{base}}/api/v1/products/scan-register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"{{sku}}\",\n  \"name\": \"{{name}}\",\n  \"category_id\": \"{{category_id}}\",\n  \"base_unit\": \"{{base_unit}}\",\n  \"barcode\": \"{{barcode}}\"\n}"
+        }
+      }
+    },
+    {
       "name": "POST products",
       "request": {
         "method": "POST",

@@ -71,6 +71,9 @@
 | GET | products | read |  |
 | GET | products/detail | read | id |
 | GET | products/barcode | read | barcode |
+| GET | products/scan | read | barcode |
+| POST | products/recognize | catalog | photos |
+| POST | products/scan-register | catalog | sku, name, category_id, base_unit, barcode |
 | POST | products | catalog | sku, name, category_id, base_unit |
 | POST | products/import | catalog | items |
 | PATCH | products | catalog | id, name, category_id |
